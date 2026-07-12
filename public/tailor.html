@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tailored Resume</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="tailor-page-body">
+    <div class="modal-window tailor-standalone">
+      <header class="modal-header">
+        <div>
+          <h2>Tailoring your resume</h2>
+          <p id="tailorMeta" class="hint"></p>
+        </div>
+        <button
+          type="button"
+          id="closeTailorBtn"
+          class="btn-ghost modal-close"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <section class="cv-pane">
+          <h3>Original CV</h3>
+          <pre id="originalCvText" class="cv-text"></pre>
+        </section>
+
+        <section class="tailor-pane">
+          <div id="tailorChat" class="tailor-chat">
+            <div id="chatMessages" class="chat-messages"></div>
+            <div id="chatInputRow" class="chat-input-row hidden">
+              <input
+                type="text"
+                id="chatAnswerInput"
+                placeholder="Type your answer…"
+                autocomplete="off"
+              />
+              <button type="button" id="chatAnswerBtn" class="btn-primary">
+                Send
+              </button>
+              <button type="button" id="chatSkipBtn" class="btn-ghost">
+                Skip
+              </button>
+            </div>
+          </div>
+
+          <div id="tailorReview" class="tailor-review hidden">
+            <div class="review-actions">
+              <div id="tailorScoreBadge"></div>
+              <div class="review-buttons">
+                <button
+                  type="button"
+                  id="highlightChangesBtn"
+                  class="btn-secondary"
+                >
+                  Highlight changes
+                </button>
+                <button type="button" id="downloadPdfBtn" class="btn-primary">
+                  Download PDF
+                </button>
+              </div>
+            </div>
+
+            <h3>Changes made</h3>
+            <ul id="tailorChanges"></ul>
+
+            <h3>Tailored resume</h3>
+            <pre id="afterText" class="cv-text"></pre>
+
+            <div class="feedback-box">
+              <h3>Want anything changed?</h3>
+              <div class="chat-input-row">
+                <input
+                  type="text"
+                  id="feedbackInput"
+                  placeholder="e.g. &quot;make the summary shorter&quot; or &quot;emphasize my Python experience&quot;"
+                  autocomplete="off"
+                />
+                <button type="button" id="feedbackBtn" class="btn-secondary">
+                  Send feedback
+                </button>
+              </div>
+              <p id="feedbackStatus" class="hint"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="tailor.js"></script>
+  </body>
+</html>

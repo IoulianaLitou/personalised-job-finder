@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personalized Job Finder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="app-header">
+        <h1>Personalized Job Finder</h1>
+        <p class="subtitle">
+          Search live openings from the companies, locations, and titles you
+          care about. Add your CV any time, before or after searching, to
+          unlock match scores and a tailored resume.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Find jobs</h2>
+        <form id="search-form">
+          <div class="field-grid">
+            <div class="field">
+              <label for="datePosted">Date posted</label>
+              <select id="datePosted" name="datePosted">
+                <option value="24h" selected>Last 24 hours</option>
+                <option value="3d">Last 3 days</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="other">Other&hellip;</option>
+              </select>
+              <input
+                type="number"
+                id="customDays"
+                name="customDays"
+                min="1"
+                placeholder="Number of days ago"
+                class="hidden"
+              />
+            </div>
+
+            <div class="field">
+              <label for="location">Location</label>
+              <select id="location" name="location">
+                <option value="san_francisco">San Francisco</option>
+                <option value="bay_area" selected>Bay Area</option>
+                <option value="other">Other&hellip;</option>
+              </select>
+              <input
+                type="text"
+                id="customLocation"
+                name="customLocation"
+                placeholder="Type a city (case-insensitive)"
+                class="hidden"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="companyInput">Companies</label>
+            <div class="company-combobox">
+              <input
+                type="text"
+                id="companyInput"
+                placeholder="Click to browse, or type a company name…"
+                autocomplete="off"
+              />
+              <ul id="companySuggestions" class="suggestions hidden"></ul>
+            </div>
+            <ul id="companyChips" class="chip-list"></ul>
+            <p class="hint">
+              Click a suggestion or type a name and press Enter. Remove a
+              pick with the &times; on its chip.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="targetTitle"
+              >Target job title <span class="optional-tag">optional</span></label
+            >
+            <input
+              type="text"
+              id="targetTitle"
+              name="targetTitle"
+              placeholder="e.g. Senior Backend Engineer"
+            />
+            <p class="hint">
+              Filters search results by title. Also used to rank jobs by
+              title closeness when you click "Rank by match", with or
+              without a CV.
+            </p>
+            <label class="checkbox-label">
+              <input type="checkbox" id="semanticTitleSearch" />
+              Also include semantically related roles (uses AI, adds a few
+              seconds) — e.g. a search for "Safeguards Enforcement Analyst"
+              can also surface "Integrity &amp; Authenticity" or "Threat
+              Analyst" roles.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Search jobs</button>
+        </form>
+      </section>
+
+      <section class="card cv-card">
+        <div class="card-heading">
+          <h2>Your CV</h2>
+          <span class="optional-tag">optional</span>
+        </div>
+        <p class="hint">
+          Not required to search. Add a CV any time to see match scores next
+          to each job and to unlock a tailored resume capability for a
+          specific role. Kept in memory only, never written to disk.
+        </p>
+        <div class="cv-controls">
+          <input type="file" id="cvFile" accept=".pdf,.docx,.txt,text/plain" />
+          <button type="button" id="cvUploadBtn" class="btn-secondary">
+            Upload CV
+          </button>
+        </div>
+        <p id="cvStatus" class="hint">No CV uploaded yet.</p>
+      </section>
+
+      <section class="results-section">
+        <div id="status"></div>
+        <div class="results-actions">
+          <button type="button" id="rankBtn" class="btn-secondary hidden">
+            Rank by match
+          </button>
+          <button type="button" id="rerankBtn" class="btn-ghost hidden">
+            Re-run estimate (ignore cache)
+          </button>
+        </div>
+        <div id="results"></div>
+      </section>
+
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
